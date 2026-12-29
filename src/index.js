@@ -1,17 +1,64 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import { createRoot } from "react-dom/client";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+//CSS
+import "./index.css";
+// components always render jsx
+// return single element
+// div/ section / article or fragment
+// classname instedad of class
+// close every element
+//formatting
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+//onclick= camelcase
+// function Greeting() {
+//   return (
+//     <>
+//       <div className="">
+//         <h1 onClick>Hello world</h1>
+//       </div>
+//       <ul>
+//         <li>Hello</li>
+//       </ul>
+//       <div>
+//         <h2>Hello world2</h2>
+//         <input type="text" />
+//       </div>
+//     </>
+//   );
+// }
+
+function Greeting() {
+  return (
+    <>
+      <Helloworld />
+      <Message />
+    </>
+  );
+}
+
+function Helloworld() {
+  return <h1 className="heading">Hello world</h1>;
+}
+
+function Message() {
+  return (
+    <p style={{ color: "green", fontSize: "4rem" }}>Yes i am react developer</p>
+  );
+}
+// function Greeting() {
+//   return React.createElement(
+//     "div",
+//     {},
+//     React.createElement("h1", {}, "Helloworld"),
+//   );
+// }
+
+// Create a root element
+const root = createRoot(document.getElementById("root"));
+
+// render will take 2 params
+// i) what you want to render
+// ii) where yoy want to render
+// Render the component
+root.render(<Greeting />);
