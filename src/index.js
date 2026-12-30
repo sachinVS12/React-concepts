@@ -70,11 +70,21 @@ import { render } from "@testing-library/react";
 const title = "MicorDegree";
 const author = "Manu";
 
+const firstBook = {
+  title: "MicroDegree",
+  author: "Manu",
+};
+
+const secondBook = {
+  title: "Namma Kannada",
+  author: "Sachin",
+};
+
 function Booklist() {
   return (
     <>
-      <Book title="Micordegree" author="Manu" />
-      <Book title="Namma kannada" author="sachin" />
+      <Book title={firstBook.title} author={firstBook.author} />
+      <Book title={secondBook.title} author={secondBook.author} />
       <Book title="karnataka"></Book>
       <h3>This book is very good</h3>
       <Book />
