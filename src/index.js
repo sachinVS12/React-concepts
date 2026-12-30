@@ -73,8 +73,11 @@ const author = "Manu";
 function Booklist() {
   return (
     <>
-      <Book title="Micordegree" author="Manu" age={30} />
+      <Book title="Micordegree" author="Manu" />
       <Book title="Namma kannada" author="sachin" />
+      <Book title="karnataka"></Book>
+      <h3>This book is very good</h3>
+      <Book />
     </>
   );
 }
@@ -84,13 +87,14 @@ function Booklist() {
 //   return a + b;
 // }
 
-function Book({ title, author }) {
+function Book({ title, author, children }) {
   //console.log(props);
   //const { title, author } = props;
   return (
     <>
       <h1>{title}</h1>
       <p>{author}</p>
+      {children}
     </>
   );
 }
