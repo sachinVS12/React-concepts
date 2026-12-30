@@ -84,13 +84,13 @@ function Booklist() {
 //   return a + b;
 // }
 
-function Book(props) {
-  console.log(props.title);
+function Book({ title, author }) {
+  //console.log(props);
+  //const { title, author } = props;
   return (
     <>
-      <h1>{props.title}</h1>
-      <p>{props.author}</p>
-      <h4>{props.age}</h4>
+      <h1>{title}</h1>
+      <p>{author}</p>
     </>
   );
 }
