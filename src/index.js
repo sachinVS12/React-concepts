@@ -42,18 +42,17 @@ function Booklist() {
   );
 }
 
-// Child component
-// function add(a, b) {
-//   return a + b;
-// }
-
 function Book(porps) {
-  //console.log(props);
-  //const { title, author } = props;
+  function clickHandler() {
+    alert("Hello");
+  }
   return (
     <>
       <h1>{porps.book.title}</h1>
       <p>{porps.book.author}</p>
+      <button type="button" onClick={clickHandler}>
+        Click me
+      </button>
     </>
   );
 }
