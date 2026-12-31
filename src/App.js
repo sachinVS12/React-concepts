@@ -6,9 +6,16 @@ import React, { useState, useEffect } from "react";
 
 function App() {
   const [count, setCount] = useState(0);
+
   useEffect(() => {
-    console.log("call useEffect");
-  });
+    if (count > 0) {
+      console.log("call useEffect");
+    }
+  }, [count]); // for the intial rendering
+
+  useEffect(() => {
+    console.log("hello");
+  }, []);
 
   function increaseValue() {
     setCount(count + 1);
