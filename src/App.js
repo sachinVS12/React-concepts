@@ -1,22 +1,22 @@
-import React, { useState } from "react";
-import { data } from "./data";
+import React, { useState, useEffect } from "react";
+
+// by default runs after evry re-render
+// clenup function
+// second parameter
 
 function App() {
-  const [teams, setTeam] = useState(data);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    console.log("call useEffect");
+  });
 
-  function clearTeam() {
-    setTeam([]);
+  function increaseValue() {
+    setCount(count + 1);
   }
   return (
     <>
-      {teams.map((team) => {
-        return (
-          <div key={team.id}>
-            <h4>{team.name}</h4>
-          </div>
-        );
-      })}
-      <button onClick={clearTeam}>Clear Team</button>
+      <h2>{count}</h2>
+      <button onClick={increaseValue}>Click me</button>
     </>
   );
 }
