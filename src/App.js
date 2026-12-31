@@ -1,30 +1,24 @@
 import React, { useState } from "react";
-
-// To use state in react we user usestate--> hook
-// use state is function
-//useStae --> return san array with 2 values, 1-->undefined 2-->function
+import { data } from "./data";
 
 function App() {
-  // console.log(useState("hello world"));
-  // const value = useState(1)[0];
-  // const handler = useState(1)[1];
-  // console.log(value, handler);
-  const [text, setText] = useState("Micordegere");
-  function handleClick() {
-    if ((text = "Micrdegree")) {
-    } else {
-      setText("Manu");
-    }
+  const [teams, setTeam] = useState(data);
+
+  function clearTeam() {
+    setTeam([]);
   }
   return (
     <>
-      <h1>{text}</h1>
-      <button type="button" onClick={handleClick}>
-        change Title
-      </button>
+      {teams.map((team) => {
+        return (
+          <div key={team.id}>
+            <h4>{team.name}</h4>
+          </div>
+        );
+      })}
+      <button onClick={clearTeam}>Clear Team</button>
     </>
   );
 }
-// useState
-//useEffect
+
 export default App;
