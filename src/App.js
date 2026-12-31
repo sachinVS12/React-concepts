@@ -1,29 +1,33 @@
 import React, { useState, useEffect } from "react";
 
-// by default runs after evry re-render
-// clenup function
-// second parameter
+const url = "https://api.github.com/users";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [gusers, setGusers] = useState([]);
+
+  async function getData() {
+    const response = await fetch(url);
+    const users = await response.json();
+
+    setGusers(users); // Update state
+  }
 
   useEffect(() => {
-    if (count > 0) {
-      console.log("call useEffect");
-    }
-  }, [count]); // for the intial rendering
-
-  useEffect(() => {
-    console.log("hello");
+    getData();
   }, []);
 
-  function increaseValue() {
-    setCount(count + 1);
-  }
   return (
     <>
-      <h2>{count}</h2>
-      <button onClick={increaseValue}>Click me</button>
+      <h1>GitHub Users</h1>
+
+      {gusers.map((guser) => {
+        return (
+          <li key={guser.id}>
+            <img src={guser.avatar_url} alt={guser.login} width="50" />
+            {guser.login}
+          </li>
+        );
+      })}
     </>
   );
 }
