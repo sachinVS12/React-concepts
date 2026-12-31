@@ -1,33 +1,16 @@
-import React, { useState, useEffect } from "react";
-
-const url = "https://api.github.com/users";
+import React, { useState } from "react";
 
 function App() {
-  const [gusers, setGusers] = useState([]);
+  // conditional rendering
+  const [loading, setLoading] = useState(false);
 
-  async function getData() {
-    const response = await fetch(url);
-    const users = await response.json();
-
-    setGusers(users); // Update state
+  if (loading) {
+    return <h1>Manu</h1>;
   }
-
-  useEffect(() => {
-    getData();
-  }, []);
 
   return (
     <>
-      <h1>GitHub Users</h1>
-
-      {gusers.map((guser) => {
-        return (
-          <li key={guser.id}>
-            <img src={guser.avatar_url} alt={guser.login} width="50" />
-            {guser.login}
-          </li>
-        );
-      })}
+      <h1>Microdegree</h1>
     </>
   );
 }
